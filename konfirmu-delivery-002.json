@@ -1,0 +1,29 @@
+{
+  "body": {
+    "actor": "demo-supplier",
+    "clock_epoch_id": "10101010101040108010101010101010",
+    "epoch_start": false,
+    "evidence": {
+      "bytes": "36",
+      "sha256": "b4368ecc8aa84158d13d33b3160e16a5c8f1cc3bfe2b947b4c53e255429194bc"
+    },
+    "genesis_hash": "1146b503a41f5b51e61674889e6ceb56c18d49077502d45ce68fc90840c50eb2",
+    "kind": "DECISION",
+    "monotonic_elapsed_ns": "1000",
+    "monotonic_seq": "1",
+    "prev_hash": "e6d1ccdbf21bd75816f62d1ba10055d46a4285f8123d5ef09a0e5755257d6bc2",
+    "profile": "DPS-CHRONOLEX-2035+/V2-CANDIDATE/1",
+    "publication": "NO-GO",
+    "task_id": "demo-order-01",
+    "timestamp_utc": "2026-01-01T00:00:01.000000Z",
+    "utc_basis": "DEVICE_DECLARED_NOT_EXTERNAL",
+    "utc_regression": false
+  },
+  "evidence_utf8": "synthetic delivery: 9 units accepted",
+  "external_time_verified": false,
+  "hybrid_signature_verified": false,
+  "id": "delivery-002",
+  "product": "chronolex",
+  "record_hash": "ef1e84ef06faf30293d5fbb3ef41d6007fc15ce8a6a672aeab17b337806616b3",
+  "scope": "unsigned-synthetic-record"
+}
