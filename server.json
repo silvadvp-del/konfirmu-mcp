@@ -1,0 +1,14 @@
+{
+  "name": "konfirmu-mcp",
+  "description": "Konfirmu — European verification infrastructure (DPS-KONFIRMU-NL, Ed25519): exact Decimal financial math engine (simple/compound interest, rate conversion, Price/SAC, EU 2008/48/EC APR, NL/EU VAT), deterministic seals and receipts with signed proofs. The AI proposes, the human confirms.",
+  "url": "https://mcp.2-29-155-209.sslip.io/mcp",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "capabilities": ["tools"],
+  "tools": [
+    "konfirmu_finance_math",
+    "konfirmu_buscar_ficha",
+    "konfirmu_limites",
+    "konfirmu_ata_construir"
+  ]
+}
