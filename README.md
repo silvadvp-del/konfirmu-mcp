@@ -1,11 +1,44 @@
-# Konfirmu MCP — verificação europeia determinística
+# Konfirmu MCP
 
-Endpoint MCP (streamable-http): `https://mcp.2-29-155-209.sslip.io/mcp`
+Konfirmu gives agents a way to look up a published fact sheet with its sources, calculate financial amounts with decimal arithmetic, or build meeting minutes from participant-confirmed items. DPS Industrial & Maritime Services operates the service from Enschede in the Netherlands.
 
-Ferramentas: `konfirmu_finance_math` (matemática financeira Decimal exata com recibo
-Ed25519 — elimina alucinações de aritmética dos LLMs), `konfirmu_buscar_ficha`,
-`konfirmu_limites`, `konfirmu_ata_construir`.
+**Primeira chamada em português.** Liga o teu cliente ao endereço abaixo e pede «Usa a Konfirmu para me mostrar as regras de verificação e de privacidade». A consulta de limites aceita um objeto vazio e pode ser feita sem conta nem email.
 
-Regras da casa: cada resposta leva à fonte e diz o que NÃO garante; nada executa sem
-CONFIRMAR/MODIFICAR/NÃO do humano. Autoridade: DPS-KONFIRMU-NL (DPS Industrial &
-Maritime Services, Enschede, NL). Licença: EUPL-1.2.
+## Connect a client
+
+The registered Streamable HTTP endpoint is `https://mcp.2-29-155-209.sslip.io/mcp`. Use it in a client's **remote MCP server** setting. The registry links the endpoint to publisher `io.github.silvadvp-del/konfirmu`.
+
+In Claude Code, register the server for the current project with the following command. Review permissions in your client.
+
+```sh
+claude mcp add --transport http konfirmu https://mcp.2-29-155-209.sslip.io/mcp
+```
+
+In GitHub Copilot for VS Code, add an HTTP MCP server using that same URL. In a client that supports custom remote connectors, connect it first, then ask for a specific task. [Claude Code setup](https://code.claude.com/docs/en/mcp) · [VS Code setup](https://code.visualstudio.com/docs/agent-customization/mcp-servers)
+
+## Run a first call
+
+From a checkout of this repository, run the included Python example with [uv](https://docs.astral.sh/uv/). The example opens a protocol session, discovers the tools and calls the public service-limits tool. It uses the official Python MCP SDK.
+
+```sh
+uv run examples/first_call.py
+```
+
+A successful run prints the negotiated protocol version, the discovered tool names and `service_limits.ok` equal to `true`. To reproduce the same call in another client, use the following MCP method and parameters after initialization.
+
+```json
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"konfirmu_limites","arguments":{}}}
+```
+
+## Choose a tool
+
+| Task | Tool | Inputs and output |
+| --- | --- | --- |
+| Understand coverage, source freshness and privacy | `konfirmu_limites` | Pass `{}` to read the current service rules. |
+| Find a sourced fact sheet | `konfirmu_buscar_ficha` | Supply a topic in `termo`, optionally a country code in `pais` and 1–5 results in `limite`. Inspect the cited sources and their dates. |
+| Calculate interest, amortisation, APR or VAT | `konfirmu_finance_math` | Select a supported `mode` and supply the applicable amounts and rates as decimal strings. Use `tools/list` for the current interface. |
+| Build verifiable meeting minutes | `konfirmu_ata_construir` | Supply a structured meeting in `reuniao`, including participant-confirmed items. The output includes a SHA-256 digest. |
+
+The first-call example only reads the published rules. For consequential actions, the person chooses to confirm, modify or decline. The authority identifier is `DPS-KONFIRMU-NL`. This repository is licensed under EUPL-1.2.
+
+[Konfirmu at DPS Industrial](https://dpsindustrial.nl/konfirmu) · [Official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.silvadvp-del%2Fkonfirmu/versions/latest) · [Glama tool catalogue](https://glama.ai/mcp/connectors/io.github.silvadvp-del/konfirmu)
