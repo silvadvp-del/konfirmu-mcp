@@ -4,6 +4,16 @@ Konfirmu gives agents a way to look up a published fact sheet with its sources, 
 
 **Primeira chamada em português.** Liga o teu cliente ao endereço abaixo e pede «Usa a Konfirmu para me mostrar as regras de verificação e de privacidade». A consulta de limites aceita um objeto vazio e pode ser feita sem conta nem email.
 
+## For small businesses
+
+Ten filters ordered, nine accepted. Which quantity goes on the invoice? In the [free worked example](Konfirmu_Developer_Quickstart.md), your team or its software can follow the order and acceptance records and check the link between them. The example uses fictional data and needs no account.
+
+Have a similar delivery or inspection workflow? Describe what you order, who confirms receipt and where the discrepancy shows up. Leave out customer names and documents. [Ask DPS for a proposal](https://dpsindustrial.nl/contact?utm_source=github&utm_medium=organic&utm_campaign=konfirmu_sme).
+
+- **Português** · Encomendou dez filtros e recebeu nove? [Veja o exemplo](Konfirmu_Developer_Quickstart.md) ou [peça uma proposta à DPS](https://dpsindustrial.nl/contact?utm_source=github&utm_medium=organic&utm_campaign=konfirmu_sme).
+- **日本語** · フィルターを10個発注し、9個を受領した場合、請求書にはどの数量を記載しますか。[架空の納品例を見る](Konfirmu_Developer_Quickstart.md) · [DPSに相談する](https://dpsindustrial.nl/contact?utm_source=github&utm_medium=organic&utm_campaign=konfirmu_sme)。
+- **简体中文** · 订购了10个过滤器，实际签收9个，发票数量该填多少？[查看模拟交付示例](Konfirmu_Developer_Quickstart.md) · [联系DPS获取方案](https://dpsindustrial.nl/contact?utm_source=github&utm_medium=organic&utm_campaign=konfirmu_sme)。
+
 ## Connect a client
 
 The registered Streamable HTTP endpoint is `https://mcp.2-29-155-209.sslip.io/mcp`. Use it in a client's **remote MCP server** setting. The registry links the endpoint to publisher `io.github.silvadvp-del/konfirmu`.
