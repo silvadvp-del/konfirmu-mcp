@@ -1,0 +1,6 @@
+startCommand:
+  type: url
+  url: https://konfirmu.dpsindustrial.nl/.netlify/functions/mcp
+  configSchema:
+    type: object
+    properties: {}
