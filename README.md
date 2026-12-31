@@ -14,6 +14,24 @@ Have a similar delivery or inspection workflow? Describe what you order, who con
 - **日本語** · フィルターを10個発注し、9個を受領した場合、請求書にはどの数量を記載しますか。[架空の納品例を見る](Konfirmu_Developer_Quickstart.md) · [DPSに相談する](https://dpsindustrial.nl/contact?utm_source=github&utm_medium=organic&utm_campaign=konfirmu_sme)。
 - **简体中文** · 订购了10个过滤器，实际签收9个，发票数量该填多少？[查看模拟交付示例](Konfirmu_Developer_Quickstart.md) · [联系DPS获取方案](https://dpsindustrial.nl/contact?utm_source=github&utm_medium=organic&utm_campaign=konfirmu_sme)。
 
+## Save tokens: check the fact sheet before searching 20 sites
+
+Konfirmu holds 23,993 sourced fact sheets. An agent calls
+`konfirmu_buscar_ficha` with `termo`, optional `pais` and `limite` 1-5
+(use `limite=1` for a single question) and gets an excerpt, the cited
+official source and the limits — instead of reading many web pages.
+
+Measured test, 2026-12-31, same 5 questions on both routes [partial proof]:
+web search 14,356 estimated tokens; fact sheet `limite=1`: 1,393 tokens
+(90.3% fewer); `limite=3`: 3,141 tokens (78.1% fewer). Fact-sheet time
+0.837-1.206s per question. Limits: 5 questions, 1 run, tokens estimated
+as characters/4; not a universal guarantee. Always confirm in the cited
+source.
+
+- For AI agents: https://konfirmu.dpsindustrial.nl/llms.txt
+- Public library (free, no account): https://konfirmu.dpsindustrial.nl/biblioteca/
+- Prices: https://konfirmu.dpsindustrial.nl/precos/
+
 ## Connect a client
 
 The registered Streamable HTTP endpoint is `https://mcp.2-29-155-209.sslip.io/mcp`. Use it in a client's **remote MCP server** setting. The registry links the endpoint to publisher `io.github.silvadvp-del/konfirmu`.
